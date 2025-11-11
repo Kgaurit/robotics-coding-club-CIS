@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIS Sikar - Modern Campus Showcase</title>
+
+    <!-- Modern Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background: #eef3f9;
+            color: #333;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, #003bb3, #007bff);
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            border-radius: 0 0 40px 40px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            animation: fadeIn 1.2s ease-in-out;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+
+        /* CONTAINER */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        /* GALLERY */
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .gallery img {
+            width: 330px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 15px;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .gallery img:hover {
+            transform: scale(1.07);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+        }
+
+        /* GLASS CARD SECTIONS */
+        section {
+            background: rgba(255, 255, 255, 0.55);
+            backdrop-filter: blur(12px);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            animation: slideUp 1s ease;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #004aad;
+            border-left: 5px solid #007bff;
+            padding-left: 12px;
+            margin-bottom: 15px;
+        }
+
+        blockquote {
+            font-style: italic;
+            padding: 15px 20px;
+            background: #eef4ff;
+            border-left: 5px solid #004aad;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        ul {
+            margin-left: 25px;
+            list-style-type: "✔  ";
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+            background: #003bb3;
+            color: white;
+            font-size: 0.9rem;
+            border-radius: 20px 20px 0 0;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeIn {
+            from { opacity: 0; transform:translateY(-20px); }
+            to { opacity: 1; transform:translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform:translateY(30px); }
+            to { opacity: 1; transform:translateY(0); }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>CIS Sikar Campus</h1>
+        <p>Where Innovation Meets Tradition</p>
+    </header>
+
+    <div class="container">
+
+        <!-- GALLERY -->
+        <div class="gallery">
+            <img src="https://cissikar.com/assets/images/brochure/CIS%20Prospectus-3.png" alt="CIS Campus View">
+            <img src="https://cissikar.com/assets/images/middle-2.jpg" alt="CIS School Building">
+            <img src="https://cissikar.com/assets/images/cis/football-outdoor.png" alt="CIS Football Ground">
+        </div>
+
+        <!-- SECTIONS -->
+        <section>
+            <h2>Welcome to CIS Sikar</h2>
+            <p>
+                Spread across a premium <strong>15-acre campus</strong>, CIS Sikar offers modern facilities,
+                more than <strong>20 activity labs</strong>, and a global English-speaking learning environment.  
+                Explore more at  
+                <a href="https://cissikar.com/know-the-cis" target="_blank">cissikar.com</a>.
+            </p>
+        </section>
+
+        <section>
+            <h2>Our Vision</h2>
+            <blockquote>
+                “Join us at CIS, where innovation meets tradition, and every student is empowered to become a leader 
+                of tomorrow. With modern infrastructure, a 15-acre green campus, and 20+ activity labs, CIS provides
+                unmatched learning opportunities.”
+            </blockquote>
+        </section>
+
+        <section>
+            <h2>Campus Features</h2>
+            <ul>
+                <li>Green, peaceful, and modern learning environment.</li>
+                <li>Dedicated areas for arts, sports, science, and innovation.</li>
+                <li>Holistic development with world-class teaching methods.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Quick Contact</h2>
+            <p>
+                📍 <strong>Address:</strong> Salasar Road, Chelasi, Sikar (Rajasthan)<br>
+                📞 <strong>Phone:</strong> +91 94140 34888<br>
+                🌐 <strong>Website:</strong> 
+                <a href="https://cissikar.com" target="_blank">https://cissikar.com</a>
+            </p>
+        </section>
+
+    </div>
+
+    <footer>
+        © 2025 CIS Sikar | Designed with ❤️ by AI
+    </footer>
+
+</body>
+
+</html>

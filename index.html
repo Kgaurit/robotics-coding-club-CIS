@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CLC Robotics & Coding Exhibition 2025</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@500;600&family=Playfair+Display+SC:wght@700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffffff 0%, #eaf6ff 50%, #d9ecff 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #002244;
+      font-family: 'Rajdhani', sans-serif;
+      position: relative;
+    }
+
+    /* === Floating Logo === */
+    .logo {
+      position: fixed;
+      top: 15px;
+      left: 25px;
+      width: 110px;
+      filter: drop-shadow(0 0 12px #66ccff);
+      animation: logoPulse 4s ease-in-out infinite;
+      z-index: 100;
+    }
+
+    @keyframes logoPulse {
+      0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 12px #66ccff);
+      }
+      50% {
+        transform: scale(1.05);
+        filter: drop-shadow(0 0 25px #00bfff);
+      }
+    }
+
+    /* === Animated Code Background === */
+    .code-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      font-family: 'Source Code Pro', monospace;
+      font-size: 15px;
+      color: rgba(0, 102, 255, 0.18);
+      white-space: pre;
+      line-height: 1.6;
+      padding: 80px;
+      animation: scrollCode 28s linear infinite alternate;
+      z-index: 0;
+    }
+
+    @keyframes scrollCode {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-70%); }
+    }
+
+    /* === Robotics Icons === */
+    .robot-arm,
+    .gear,
+    .chip,
+    .code {
+      position: absolute;
+      opacity: 0.9;
+      z-index: 2;
+      filter: drop-shadow(0 0 10px #33ccff);
+    }
+
+    .robot-arm {
+      top: 8%;
+      left: 5%;
+      width: 160px;
+      height: 160px;
+      background: url('https://cdn-icons-png.flaticon.com/512/2921/2921222.png') no-repeat center/contain;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .gear {
+      bottom: 8%;
+      right: 8%;
+      width: 130px;
+      height: 130px;
+      background: url('https://cdn-icons-png.flaticon.com/512/2645/2645897.png') no-repeat center/contain;
+      animation: spin 10s linear infinite;
+    }
+
+    .chip {
+      bottom: 10%;
+      left: 10%;
+      width: 100px;
+      height: 100px;
+      background: url('https://cdn-icons-png.flaticon.com/512/901/901118.png') no-repeat center/contain;
+      animation: float 7s ease-in-out infinite;
+    }
+
+    .code {
+      top: 12%;
+      right: 10%;
+      width: 120px;
+      height: 120px;
+      background: url('https://cdn-icons-png.flaticon.com/512/1006/1006363.png') no-repeat center/contain;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* === Title Text === */
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 72px;
+      letter-spacing: 3px;
+      color: #003366;
+      text-shadow: 0 0 20px #99e6ff, 0 0 40px #b3e6ff;
+      z-index: 5;
+      text-align: center;
+    }
+
+    h2 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 30px;
+      color: #004080;
+      text-transform: uppercase;
+      margin-top: 8px;
+      z-index: 5;
+      text-align: center;
+    }
+
+    .slogan {
+      font-family: 'Playfair Display SC', serif;
+      font-size: 26px;
+      margin-top: 25px;
+      background: linear-gradient(90deg, #0066ff, #3399ff, #66ccff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-align: center;
+      letter-spacing: 1px;
+      z-index: 5;
+    }
+
+    /* === Buttons === */
+    .btn-container {
+      margin-top: 40px;
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      justify-content: center;
+      z-index: 5;
+    }
+
+    .btn {
+      position: relative;
+      overflow: hidden;
+      padding: 16px 50px;
+      background: linear-gradient(270deg, #00aaff, #00c3ff, #66ffff, #00bfff);
+      background-size: 400%;
+      color: white;
+      font-size: 20px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-family: 'Rajdhani', sans-serif;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      box-shadow: 0 0 25px rgba(0, 180, 255, 0.5);
+      transition: all 0.4s ease;
+      animation: gradientMove 4s linear infinite, neonPulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    @keyframes neonPulse {
+      0%, 100% { box-shadow: 0 0 25px rgba(0, 200, 255, 0.6), 0 0 50px rgba(0, 200, 255, 0.3); }
+      50% { box-shadow: 0 0 45px rgba(0, 255, 255, 0.9), 0 0 80px rgba(0, 255, 255, 0.4); }
+    }
+
+    .btn span {
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: rgba(255, 255, 255, 0.4);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.5s ease, height 0.5s ease;
+      opacity: 0.8;
+    }
+
+    .btn:hover::before {
+      width: 350%;
+      height: 350%;
+      opacity: 0;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 70px rgba(0, 255, 255, 0.9);
+    }
+
+    /* Ripple Effect */
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      animation: rippleEffect 0.6s linear;
+      background: rgba(255, 255, 255, 0.6);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes rippleEffect {
+      to {
+        transform: scale(4);
+        opacity: 0;
+      }
+    }
+
+    /* Footer */
+    .footer {
+      font-family: 'Source Code Pro', monospace;
+      position: absolute;
+      bottom: 25px;
+      text-align: center;
+      width: 100%;
+      color: #004080;
+      font-size: 18px;
+      z-index: 5;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Background -->
+  <div class="code-bg">
+    void setup() { Serial.begin(9600); pinMode(LED_BUILTIN, OUTPUT); } void loop() { digitalWrite(LED_BUILTIN, HIGH); delay(1000); digitalWrite(LED_BUILTIN, LOW); delay(1000); }
+  </div>
+
+  <!-- Robotics Icons -->
+  <div class="robot-arm"></div>
+  <div class="gear"></div>
+  <div class="chip"></div>
+  <div class="code"></div>
+
+  <!-- Logo -->
+  <img src="./logo.png" alt="CLC Logo" class="logo" />
+
+  <!-- Main Text -->
+  <h1>CLC INTERNATIONAL SCHOOL</h1>
+  <h2>Robotics & Coding Exhibition 2025</h2>
+  <div class="slogan">Touching Dreams, Building the Future with Code & Circuits</div>
+
+  <!-- Buttons -->
+  <div class="btn-container">
+    <button class="btn" onclick="location.href='explore.html'"><span>Explore CIS</span></button>
+    <button class="btn" onclick="location.href='project.html'"><span>Explore Projects</span></button>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">Designed by Robotics & Coding Club | CLC International School</div>
+
+  <!-- Ripple Animation JS -->
+  <script>
+    document.querySelectorAll('.btn').forEach(button => {
+      button.addEventListener('click', function (e) {
+        const ripple = document.createElement('span');
+        ripple.classList.add('ripple');
+        const rect = this.getBoundingClientRect();
+        ripple.style.left = (e.clientX - rect.left) + 'px';
+        ripple.style.top = (e.clientY - rect.top) + 'px';
+        this.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 600);
+      });
+    });
+  </script>
+
+</body>
+</html>
